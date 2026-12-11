@@ -99,7 +99,7 @@ export function Window({ id, title, x, y, width, z, active, minimized, constrain
         top: y,
         width: size.w,
         height: size.h ?? undefined,
-        maxHeight: size.h ? undefined : `calc(100% - ${y + 16}px)`,
+        maxHeight: `calc(100% - ${y + 16}px)`,
       };
 
   return (
