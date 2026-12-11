@@ -4,6 +4,8 @@
   "role": "Sound engineer, mixer & producer",
   "tagline": "Mixing, mastering and sound design for artists, film and brands.",
   "location": "Harare, Zimbabwe",
+  "timezone": "Africa/Harare",
+  "availability": "Available for bookings",
   "bio": [
     "I'm a sound engineer who cares about the feeling a record gives you before anyone can explain why. I mix and master music, design sound for picture, and produce for artists who want their work to sound like themselves, only clearer.",
     "Most of my week is spent between the console and the client: listening for what a song is trying to say, then removing whatever gets in the way. I like working closely with artists, and I like deadlines that are real.",
@@ -12,8 +14,17 @@
   "photo": null,
   "email": "mixedbyjackson@gmail.com",
   "socials": [
-    { "label": "Instagram", "url": "https://instagram.com/mixedbyjackson" },
-    { "label": "SoundCloud", "url": "https://soundcloud.com/mixedbyjackson" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/mixedbyjackson"
+    },
+    {
+      "label": "SoundCloud",
+      "url": "https://soundcloud.com/mixedbyjackson"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    }
   ]
 }

@@ -3,14 +3,20 @@
   "year": "2023",
   "type": "Live recording",
   "role": "Recording & mix engineer",
-  "accent": "#c77dff",
   "cover": null,
   "summary": "A run of live performance videos recorded outdoors with a portable rig, mixed for YouTube.",
   "brief": "Capture full-band performances on a rooftop with no isolation and limited power, and make them sound polished.",
   "approach": "Close-miked everything, used a single stereo pair for air, and recorded to a laptop over battery power. Mixed with automation that followed the camera edits.",
   "result": "Six sessions released; the series grew the host channel's audience. Placeholder project.",
-  "tags": ["Live", "Video", "Mixing"],
+  "tags": [
+    "Live",
+    "Video",
+    "Mixing"
+  ],
   "tracks": [
-    { "title": "Rooftop jam (sample)", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" }
+    {
+      "title": "Rooftop jam (sample)",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    }
   ]
 }

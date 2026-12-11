@@ -6,6 +6,8 @@ export type Profile = {
   role: string;
   tagline: string;
   location: string;
+  timezone: string;
+  availability: string;
   bio: string[];
   photo: string | null;
   email: string;
@@ -27,7 +29,6 @@ export type Work = {
   year: string;
   type: string;
   role: string;
-  accent: string;
   cover: string | null;
   summary: string;
   brief: string;
@@ -43,7 +44,6 @@ export type FutureProject = {
   title: string;
   status: string;
   eta: string;
-  accent: string;
   description: string;
 };
 

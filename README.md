@@ -18,14 +18,14 @@ All content lives in `content/`. No code changes are needed.
 
 | File | What it controls |
 | --- | --- |
-| `content/profile.json` | Name, role, tagline, bio, photo, email, socials |
+| `content/profile.json` | Name, role, tagline, location, `timezone` (IANA name for the footer clock, e.g. `Africa/Harare`), `availability`, bio, photo, email, socials |
 | `content/credentials.json` | Roles timeline, qualifications, studios, clients |
 | `content/works/*.json` | One file per project (case study, tracks, video) |
 | `content/future/*.json` | One file per upcoming project |
 
 **Add a project:** copy one of the files in `content/works/`, rename it (the number prefix sets the order, e.g. `05-new-record.json`) and edit it. The rest of the filename becomes the project's slug.
 
-Work fields: `title`, `year`, `type`, `role`, `accent` (hex colour used when there is no cover), `cover` (image path or URL, or `null`), `summary`, `brief`, `approach`, `result`, optional `tags`, `tracks` (`[{ "title", "src" }]`) and `video` (an embed URL, e.g. `https://www.youtube-nocookie.com/embed/<id>`).
+Work fields: `title`, `year`, `type`, `role`, `cover` (image path or URL, or `null` for a generated waveform), `summary`, `brief`, `approach`, `result`, optional `tags`, `tracks` (`[{ "title", "src" }]`) and `video` (an embed URL, e.g. `https://www.youtube-nocookie.com/embed/<id>`).
 
 **Images:** put them in `public/` (e.g. `public/works/midnight.jpg` → `"cover": "/works/midnight.jpg"`), or use a `*.r2.dev` URL. For other image hosts, add them to `images.remotePatterns` in `next.config.ts`.
 

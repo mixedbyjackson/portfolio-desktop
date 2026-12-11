@@ -50,7 +50,7 @@ export function MediaPlayer({ tracks, initialIndex = 0, autoPlay = false }: Prop
   if (!track) return null;
 
   return (
-    <div className="overflow-hidden rounded-lg border-2 border-ink bg-ink text-paper">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface-2 text-fg">
       <audio
         ref={audioRef}
         src={track.src}
@@ -64,14 +64,14 @@ export function MediaPlayer({ tracks, initialIndex = 0, autoPlay = false }: Prop
       <div className="flex items-center gap-3 p-3">
         <div className={`eq flex h-8 items-end gap-[3px] ${playing ? "is-playing" : ""}`} aria-hidden="true">
           {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className="eq-bar w-1 rounded-sm bg-accent" style={{ animationDelay: `${i * -0.17}s` }} />
+            <span key={i} className="eq-bar w-1 rounded-full bg-fg" style={{ animationDelay: `${i * -0.17}s` }} />
           ))}
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate font-mono text-sm" aria-live="polite">
             {track.title}
           </p>
-          <p className="font-mono text-[11px] text-paper/60">
+          <p className="font-mono text-[11px] text-muted">
             {formatTime(time)} / {formatTime(duration)}
           </p>
         </div>
@@ -88,22 +88,22 @@ export function MediaPlayer({ tracks, initialIndex = 0, autoPlay = false }: Prop
           setTime(value);
         }}
         aria-label="Seek"
-        className="player-range block w-full"
+        className="player-range mx-3 block w-[calc(100%-1.5rem)]"
         style={{ "--progress": `${duration ? (time / duration) * 100 : 0}%` } as React.CSSProperties}
       />
       <div className="flex items-center justify-center gap-2 p-2">
-        <button type="button" onClick={() => go(index - 1)} disabled={tracks.length < 2} aria-label="Previous track" className="rounded p-2 hover:bg-paper/10 disabled:opacity-30">
+        <button type="button" onClick={() => go(index - 1)} disabled={tracks.length < 2} aria-label="Previous track" className="rounded-full p-2 text-muted hover:bg-fg/10 hover:text-fg disabled:opacity-30">
           <SkipIcon back className="size-4" />
         </button>
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="rounded-full bg-accent p-3 text-ink hover:brightness-110">
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="rounded-full bg-fg p-3 text-bg transition hover:opacity-85">
           {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
         </button>
-        <button type="button" onClick={() => go(index + 1)} disabled={tracks.length < 2} aria-label="Next track" className="rounded p-2 hover:bg-paper/10 disabled:opacity-30">
+        <button type="button" onClick={() => go(index + 1)} disabled={tracks.length < 2} aria-label="Next track" className="rounded-full p-2 text-muted hover:bg-fg/10 hover:text-fg disabled:opacity-30">
           <SkipIcon className="size-4" />
         </button>
       </div>
       {tracks.length > 1 && (
-        <ol className="border-t border-paper/15 py-1">
+        <ol className="border-t border-line py-1">
           {tracks.map((t, i) => (
             <li key={t.src}>
               <button
@@ -114,9 +114,9 @@ export function MediaPlayer({ tracks, initialIndex = 0, autoPlay = false }: Prop
                   else setIndex(i);
                 }}
                 aria-current={i === index ? "true" : undefined}
-                className={`flex w-full gap-3 px-3 py-1.5 text-left font-mono text-xs hover:bg-paper/10 ${i === index ? "text-accent" : "text-paper/80"}`}
+                className={`flex w-full gap-3 px-3 py-1.5 text-left font-mono text-xs hover:bg-fg/5 ${i === index ? "text-fg" : "text-muted"}`}
               >
-                <span className="w-4 text-paper/40">{i + 1}</span>
+                <span className="w-4 text-muted/60">{i + 1}</span>
                 <span className="truncate">{t.title}</span>
               </button>
             </li>

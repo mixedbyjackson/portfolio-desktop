@@ -6,9 +6,9 @@ function hash(input: string) {
   return h;
 }
 
-type CoverProps = { title: string; accent: string; cover: string | null; className?: string; sizes?: string };
+type CoverProps = { title: string; cover: string | null; className?: string; sizes?: string };
 
-export function Cover({ title, accent, cover, className = "", sizes = "(min-width: 768px) 600px, 100vw" }: CoverProps) {
+export function Cover({ title, cover, className = "", sizes = "(min-width: 768px) 600px, 100vw" }: CoverProps) {
   if (cover) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
@@ -18,17 +18,13 @@ export function Cover({ title, accent, cover, className = "", sizes = "(min-widt
   }
 
   const seed = hash(title);
-  const bars = Array.from({ length: 32 }, (_, i) => 20 + (((seed >> (i % 24)) + i * 7) % 70));
+  const bars = Array.from({ length: 48 }, (_, i) => 12 + (((seed >> (i % 24)) + i * 7) % 80));
 
   return (
-    <div
-      className={`relative flex items-end overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(135deg, ${accent} 0%, #141414 120%)` }}
-      aria-hidden="true"
-    >
-      <div className="flex h-2/3 w-full items-end gap-[3px] px-4 pb-4 opacity-70">
+    <div className={`relative flex items-center overflow-hidden bg-surface-2 ${className}`} aria-hidden="true">
+      <div className="flex h-1/2 w-full items-center gap-[2px] px-5">
         {bars.map((height, i) => (
-          <span key={i} className="flex-1 rounded-sm bg-white/80" style={{ height: `${height}%` }} />
+          <span key={i} className="flex-1 rounded-full bg-fg/35" style={{ height: `${height}%` }} />
         ))}
       </div>
     </div>

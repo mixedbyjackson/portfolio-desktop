@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useDragControls } from "framer-motion";
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { motion, useDragControls, useMotionValue } from "framer-motion";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 
 type Props = {
   id: string;
@@ -11,20 +11,92 @@ type Props = {
   width: number;
   z: number;
   active: boolean;
+  minimized: boolean;
   constraintsRef: RefObject<HTMLElement | null>;
   onClose: () => void;
+  onMinimize: () => void;
   onFocus: () => void;
   children: ReactNode;
 };
 
-export function Window({ id, title, x, y, width, z, active, constraintsRef, onClose, onFocus, children }: Props) {
+const MIN_WIDTH = 300;
+const MIN_HEIGHT = 180;
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
+
+function ControlButton({ label, glyph, onClick }: { label: string; glyph: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      onPointerDown={(e) => e.stopPropagation()}
+      aria-label={label}
+      title={label}
+      className="flex size-3 items-center justify-center rounded-full bg-fg/20 font-mono text-[9px] leading-none text-transparent transition group-hover/controls:bg-fg/70 group-hover/controls:text-bg focus-visible:bg-fg/70 focus-visible:text-bg"
+    >
+      {glyph}
+    </button>
+  );
+}
+
+export function Window({ id, title, x, y, width, z, active, minimized, constraintsRef, onClose, onMinimize, onFocus, children }: Props) {
   const controls = useDragControls();
   const ref = useRef<HTMLElement>(null);
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const savedOffset = useRef({ x: 0, y: 0 });
+  const [size, setSize] = useState<{ w: number; h: number | null }>({ w: width, h: null });
+  const [maximized, setMaximized] = useState(false);
   const titleId = `window-${id.replace(/[^a-z0-9-]/gi, "-")}-title`;
 
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-  }, []);
+    if (!minimized) ref.current?.focus({ preventScroll: true });
+  }, [minimized]);
+
+  function toggleMaximized() {
+    if (maximized) {
+      dragX.set(savedOffset.current.x);
+      dragY.set(savedOffset.current.y);
+    } else {
+      savedOffset.current = { x: dragX.get(), y: dragY.get() };
+      dragX.set(0);
+      dragY.set(0);
+    }
+    setMaximized(!maximized);
+  }
+
+  function startResize(event: ReactPointerEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const area = constraintsRef.current?.getBoundingClientRect();
+    const start = { x: event.clientX, y: event.clientY };
+    const maxW = area ? area.right - rect.left - 8 : Infinity;
+    const maxH = area ? area.bottom - rect.top - 8 : Infinity;
+
+    const move = (e: PointerEvent) =>
+      setSize({
+        w: clamp(rect.width + e.clientX - start.x, MIN_WIDTH, maxW),
+        h: clamp(rect.height + e.clientY - start.y, MIN_HEIGHT, maxH),
+      });
+    const stop = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+  }
+
+  const frame = maximized
+    ? { left: 8, top: 8, width: "calc(100% - 16px)", height: "calc(100% - 16px)" }
+    : {
+        left: x,
+        top: y,
+        width: size.w,
+        height: size.h ?? undefined,
+        maxHeight: size.h ? undefined : `calc(100% - ${y + 16}px)`,
+      };
 
   return (
     <motion.section
@@ -32,8 +104,10 @@ export function Window({ id, title, x, y, width, z, active, constraintsRef, onCl
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
+      aria-hidden={minimized || undefined}
+      inert={minimized}
       tabIndex={-1}
-      drag
+      drag={!maximized}
       dragListener={false}
       dragControls={controls}
       dragMomentum={false}
@@ -47,40 +121,37 @@ export function Window({ id, title, x, y, width, z, active, constraintsRef, onCl
           onClose();
         }
       }}
-      initial={{ opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.12 } }}
-      transition={{ type: "spring", stiffness: 500, damping: 34 }}
-      style={{ zIndex: z, left: x, top: y, width, maxHeight: `calc(100% - ${y + 16}px)` }}
-      className={`absolute flex max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-xl border-2 border-ink bg-paper text-ink outline-none ${
-        active ? "shadow-[8px_8px_0_rgba(0,0,0,0.55)]" : "shadow-[4px_4px_0_rgba(0,0,0,0.35)]"
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={minimized ? { opacity: 0, scale: 0.94, transitionEnd: { visibility: "hidden" } } : { opacity: 1, scale: 1, visibility: "visible" }}
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}
+      transition={{ type: "spring", stiffness: 500, damping: 36 }}
+      style={{ zIndex: z, x: dragX, y: dragY, ...frame }}
+      className={`window-shadow absolute flex max-w-[calc(100%-1rem)] flex-col overflow-hidden rounded-xl bg-surface text-fg outline-none transition-[filter] ${
+        active ? "" : "brightness-[0.97]"
       }`}
     >
       <header
-        onPointerDown={(e) => controls.start(e)}
-        className={`flex shrink-0 cursor-grab touch-none select-none items-center gap-3 border-b-2 border-ink px-3 py-2 active:cursor-grabbing ${
-          active ? "bg-accent" : "bg-[#e6e1d6]"
-        }`}
+        onPointerDown={(e) => !maximized && controls.start(e)}
+        onDoubleClick={toggleMaximized}
+        className={`relative flex h-10 shrink-0 touch-none select-none items-center border-b border-line px-3.5 ${maximized ? "" : "cursor-grab active:cursor-grabbing"}`}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          onPointerDown={(e) => e.stopPropagation()}
-          aria-label={`Close ${title}`}
-          className="flex size-5 items-center justify-center rounded-full border-2 border-ink bg-paper font-mono text-[10px] font-bold leading-none hover:bg-ink hover:text-paper"
-        >
-          ×
-        </button>
-        <h2 id={titleId} className="truncate font-mono text-sm font-bold">
+        <div className="group/controls flex items-center gap-2">
+          <ControlButton label={`Close ${title}`} glyph="×" onClick={onClose} />
+          <ControlButton label={`Minimise ${title}`} glyph="–" onClick={onMinimize} />
+          <ControlButton label={maximized ? `Restore ${title}` : `Expand ${title}`} glyph="+" onClick={toggleMaximized} />
+        </div>
+        <h2 id={titleId} className={`absolute inset-x-24 truncate text-center font-mono text-xs ${active ? "text-fg" : "text-muted"}`}>
           {title}
         </h2>
-        <span className="ml-auto hidden gap-1 sm:flex" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="h-3 w-px bg-ink/40" />
-          ))}
-        </span>
       </header>
-      <div className="overflow-y-auto p-5">{children}</div>
+      <div className="flex-1 overflow-y-auto p-5">{children}</div>
+      {!maximized && (
+        <div onPointerDown={startResize} className="absolute bottom-0 right-0 size-4 cursor-nwse-resize touch-none text-muted/60" aria-hidden="true">
+          <svg viewBox="0 0 16 16" className="size-full">
+            <path d="M14 7 7 14M14 11l-3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+          </svg>
+        </div>
+      )}
     </motion.section>
   );
 }

@@ -1,11 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-type Props = {
-  name: string;
-  onOpen: (id: string) => void;
-};
+import { SoundToggle, ThemeToggle } from "@/components/controls";
 
 const items = [
   { id: "bio", label: "About" },
@@ -14,44 +9,26 @@ const items = [
   { id: "future", label: "Future" },
 ];
 
-function Clock() {
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    setNow(new Date());
-    const timer = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
-
-  if (!now) return null;
+export function MenuBar({ name, onOpen }: { name: string; onOpen: (id: string) => void }) {
   return (
-    <time dateTime={now.toISOString()} className="font-mono text-xs tabular-nums">
-      {now.toLocaleDateString(undefined, { weekday: "short" })}{" "}
-      {now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
-    </time>
-  );
-}
-
-export function MenuBar({ name, onOpen }: Props) {
-  return (
-    <header className="relative z-[1000] flex h-10 shrink-0 items-center gap-1 border-b-2 border-ink bg-paper px-3 text-ink">
-      <button type="button" onClick={() => onOpen("bio")} className="mr-2 flex items-center gap-2 rounded px-2 py-1 font-bold hover:bg-ink/10">
-        <span className="size-3 rounded-full border-2 border-ink bg-accent" aria-hidden="true" />
+    <header className="relative z-[1000] flex h-12 shrink-0 items-center gap-1 px-4">
+      <button type="button" onClick={() => onOpen("bio")} className="mr-3 rounded px-2 py-1 text-[15px] font-medium tracking-tight">
         {name}
       </button>
-      <nav aria-label="Sections" className="flex items-center gap-1">
+      <nav aria-label="Sections" className="flex items-center gap-0.5">
         {items.map((item) => (
-          <button key={item.id} type="button" onClick={() => onOpen(item.id)} className="rounded px-2 py-1 text-sm hover:bg-ink/10">
+          <button key={item.id} type="button" onClick={() => onOpen(item.id)} className="rounded px-2 py-1 text-sm text-muted transition hover:text-fg">
             {item.label}
           </button>
         ))}
       </nav>
-      <div className="ml-auto flex items-center gap-4">
-        <Clock />
+      <div className="ml-auto flex items-center gap-1">
+        <SoundToggle />
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => onOpen("contact")}
-          className="rounded-md border-2 border-ink bg-accent px-3 py-0.5 text-sm font-semibold hover:brightness-105"
+          className="ml-2 rounded-full border border-line px-3.5 py-1 text-sm transition hover:bg-fg hover:text-bg"
         >
           Contact
         </button>
