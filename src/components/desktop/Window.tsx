@@ -69,6 +69,8 @@ export function Window({ id, title, x, y, width, z, active, minimized, constrain
     event.stopPropagation();
     const el = ref.current;
     if (!el) return;
+    // Capture keeps move/up events coming even when the pointer is over an iframe (video embeds).
+    event.currentTarget.setPointerCapture(event.pointerId);
     const rect = el.getBoundingClientRect();
     const area = constraintsRef.current?.getBoundingClientRect();
     const start = { x: event.clientX, y: event.clientY };
@@ -83,9 +85,11 @@ export function Window({ id, title, x, y, width, z, active, minimized, constrain
     const stop = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
   }
 
   const frame = maximized
