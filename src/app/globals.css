@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --surface: #171717;
+  --surface-2: #222222;
+  --fg: #ececec;
+  --muted: #8c8c8c;
+  --line: rgba(255, 255, 255, 0.1);
+  --window-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --glow: rgba(255, 255, 255, 0.045);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e6e6e3;
+  --surface: #f7f7f5;
+  --surface-2: #ebebe8;
+  --fg: #151515;
+  --muted: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.1);
+  --window-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  --glow: rgba(255, 255, 255, 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.wallpaper {
+  background: radial-gradient(ellipse at 50% 40%, var(--glow), transparent 65%), var(--bg);
+}
+
+.window-shadow {
+  box-shadow: var(--window-shadow);
+}
+
+.eq-bar {
+  height: 30%;
+  animation: eq 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.eq.is-playing .eq-bar {
+  animation-play-state: running;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.status-dot {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar,
+  .status-dot {
+    animation: none;
+  }
+}
+
+.player-range {
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--fg) var(--progress), var(--line) var(--progress));
+  cursor: pointer;
+}
+
+.player-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--fg);
+}
+
+.player-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--fg);
+}
