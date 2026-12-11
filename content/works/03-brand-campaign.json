@@ -1,0 +1,16 @@
+{
+  "title": "Sonic logo for Brand Co.",
+  "year": "2024",
+  "type": "Sound branding",
+  "role": "Composer, sound designer",
+  "accent": "#2ec4b6",
+  "cover": null,
+  "summary": "A three-second sonic logo and a family of UI sounds that work everywhere from radio spots to the app.",
+  "brief": "Brand Co. needed an audio identity that was recognisable in under three seconds and didn't feel like stock music.",
+  "approach": "Built the motif from a recorded mbira phrase, then produced short, medium and long versions plus notification sounds tuned to the same key.",
+  "result": "Rolled out across radio, TV and the mobile app.",
+  "tags": ["Branding", "Composition"],
+  "tracks": [
+    { "title": "Sonic logo – long (sample)", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
+  ]
+}

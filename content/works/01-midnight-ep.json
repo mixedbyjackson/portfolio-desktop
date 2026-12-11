@@ -1,0 +1,17 @@
+{
+  "title": "Midnight Lines EP",
+  "year": "2025",
+  "type": "Mix & master",
+  "role": "Mix engineer, mastering engineer",
+  "accent": "#ff6b35",
+  "cover": null,
+  "summary": "A five-track Afro-soul EP mixed for warmth and space without losing the punch of the live band.",
+  "brief": "The artist had recorded a live band in one room over two days. They wanted the record to feel like that room, but with the clarity of a modern release.",
+  "approach": "I kept the room mics high, used gentle parallel compression on the drum bus, and carved space for the vocal with dynamic EQ rather than heavy compression. Mastered for streaming at a measured -10 LUFS integrated.",
+  "result": "Released independently; the lead single was added to two editorial playlists in its first week.",
+  "tags": ["Afro-soul", "Live band", "Mastering"],
+  "tracks": [
+    { "title": "Midnight Lines (sample)", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+    { "title": "Slow Burn (sample)", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
+  ]
+}
